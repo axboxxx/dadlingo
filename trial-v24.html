@@ -1036,8 +1036,13 @@ body.pilot-home-mode .pilot-char-pill{display:none}
 #front24{color:#214d43;padding:14px 16px;background:#f7f5e5;border:1px solid #dfd8bc;border-radius:24px;margin-bottom:15px}
 #front24 header{background:radial-gradient(circle at 87% 25%,#ffde89 0 24px,transparent 25px),linear-gradient(165deg,#c5ebe5 0%,#eaf0d6 75%);margin:-14px -16px 12px;padding:16px 18px 13px;border-radius:23px 23px 38% 15px}
 #front24 header small{letter-spacing:1px;font-size:.77rem}
-#front24 h1{font-size:1.72rem;line-height:1.35;margin:4px 0}
-#front24 h1 span{display:block;font-size:1.02rem;margin-top:4px}
+#front24 h1{font-size:1rem;line-height:1.35;margin:4px 0}
+#front24 h1 b{font-size:1.35rem}
+#front24 .count24{font-size:1rem;font-weight:800}
+#front24 h2 small{display:block;font-size:.88rem;color:#44665c}
+#front24 .frontFoot button{line-height:1.35;text-wrap:balance}
+#front24 .tile24{line-height:1.3}
+#front24{overflow-wrap:anywhere}
 #front24 header p{font-size:.86rem;margin:2px 0}
 #front24 h2{font-size:1.08rem;margin:0 0 10px}
 .tile24{display:grid;width:100%;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;font:inherit;font-weight:800;font-size:1.03rem;padding:13px 12px;margin-bottom:10px;text-align:left;border:none;border-radius:18px;background:#205b4d;color:#fff9e8;box-shadow:0 3px #18383325;cursor:pointer}
@@ -4032,15 +4037,19 @@ function reflect24(id){
 function home24(){
  const h=hello19(),seen=gSeen().size,f=S.family24;
  const tried=Object.values(f?.reads||{}).filter(x=>x.result==='right').length;
- return `<section id="front24"><header><small>☀　我的漢字園　/　今日</small>
- <h1 id="todayGreeting">${h}！<span>${seen?'你已經見過 '+seen+' 個中文字。':'今日一齊種第一個字啦！'}</span></h1>
- <p>${tried?'第一次自己答啱 '+tried+' 題':'慢慢睇，隨時可以停。'}</p></header>
- <h2>今日想玩邊樣？</h2>
- <button id="qOpen" class="tile24"><span>🚉</span><span>同一幕，三種讀法<small>自己揀一句 · Try a line</small></span>›</button>
- <button id="short22Open" class="tile24"><span>🎬</span><span>跟住字幕搵線索<small>自己按或自動播 · Watch</small></span>›</button>
- <button id="world23Open" class="tile24"><span>🌏</span><span>一個詞，兩個世界<small>如果係你呢？ · Explore</small></span>›</button>
- <div class="frontFoot">${rdButton('more24','更多玩法 · More','link')}${rdButton('rdImport','匯入進度 · Import','link')}</div>
- <button class="route24" id="continue24">繼續主線 · ${nextLesson()?qLabel(ALL_LESSONS.indexOf(nextLesson())):'重溫'}</button></section>`;
+ const greeting={'夜喇':'Hello','早晨':'Good morning','午安':'Good afternoon','晚上好':'Good evening'}[h]||'Hello';
+ const next=nextLesson(),i=next?ALL_LESSONS.indexOf(next):-1;
+ return `<section id="front24"><header><small>我的漢字園 · Character Quest</small>
+ <h1 id="todayGreeting"><b lang="en">${greeting}!</b> ${h}！</h1>
+ <div class="count24" lang="en">${seen?`You’ve seen ${seen} Chinese character${seen===1?'':'s'}!`:'Let’s try your first character!'}</div>
+ <p>${seen?'你已經見過 '+seen+' 個中文字。':'今日一齊種第一個字啦！'}</p>
+ <p>${tried?`<span lang="en">Right on your first try: ${tried}</span> · 首次答啱 ${tried} 題`:'<span lang="en">Go at your own pace.</span> 慢慢嚟。'}</p></header>
+ <h2><span lang="en">What would you like to play?</span><small>今日想玩邊樣？</small></h2>
+ <button id="qOpen" class="tile24"><span aria-hidden="true">🚉</span><span lang="en">Warm up with a short line<small lang="zh-HK">先讀一句短句</small></span>›</button>
+ <button id="short22Open" class="tile24"><span aria-hidden="true">🎬</span><span lang="en">Find clues in subtitles<small lang="zh-HK">跟住字幕搵線索</small></span>›</button>
+ <button id="world23Open" class="tile24"><span aria-hidden="true">🌏</span><span lang="en">Choose what you’d do<small lang="zh-HK">一個詞，兩個世界</small></span>›</button>
+ <div class="frontFoot">${rdButton('more24','More games · 更多玩法','link')}${rdButton('rdImport','Import progress · 匯入進度','link')}</div>
+ <button class="route24" id="continue24">${next?'Continue · Lesson '+(i%25+1)+' · 繼續主線 '+qLabel(i):'Review lessons · 重溫主線'}</button></section>`;
 }
 function bind24(){
  $('#qOpen').onclick=()=>setTab('garden','trial24');
@@ -4050,20 +4059,20 @@ function bind24(){
  $('#more24').onclick=()=>{
   const d=$('#library24');d.hidden=!d.hidden;
   $('#more24').setAttribute('aria-expanded',String(!d.hidden));
-  $('#more24').textContent=d.hidden?'更多玩法 · More':'收起 · Close';
+  $('#more24').textContent=d.hidden?'More games · 更多玩法':'Close · 收起';
   if(!d.hidden)d.scrollIntoView({block:'start'});
  };
  document.body.classList.toggle('plain24',S.family24?.view==='plain');
 }
-function trial24(i=1){
+function trial24(i=0){
  const item=levels24[i],id='t'+i;
  const last=S.family24?.reads[id];
- gWrap(`<section class="entry24"><b>車站小劇場　·　試讀</b><h1>邊句睇得最舒服？</h1>
- <div class="way24">${levels24.map((v,j)=>`<button data-way="${j}" aria-pressed="${i===j}">${v.title}</button>`).join('')}</div>
+ gWrap(`<section class="entry24"><b>At the station · 車站小劇場</b><h1>Pick a line · 揀一句</h1>
+ <div class="way24">${levels24.map((v,j)=>`<button data-way="${j}" aria-pressed="${i===j}">${["Short","Long","Story"][j]}<br>${v.title}</button>`).join('')}</div>
  <div class="line24"><svg viewBox="0 0 320 102" aria-hidden="true"><rect width="320" height="102" fill="#a7dbd9"/><circle cx="244" cy="30" r="18" fill="#fff3b1"/><path fill="#68a496" d="M0 80Q78 0 160 68Q246 22 320 67V102H0"/><path fill="#246051" d="M0 75Q49 47 151 88Q277 44 320 70V102H0"/><path d="M0 94H320" stroke="#f0d5a1" stroke-width="16"/><path d="M28 89V27h122v62" fill="none" stroke="#36495d" stroke-width="6"/><path d="M8 26L28 6H149L170 26Z" fill="#cd6443"/><path d="M50 84V66H125V84M50 73H125" stroke="#a55c36" stroke-width="6" fill="none"/><rect x="68" y="29" width="44" height="22" rx="4" fill="#fff2cd"/><text x="90" y="45" text-anchor="middle" fill="#294536" font-size="14">車站</text></svg>
  <p>${item.line}</p></div>
- <div id="tryBox24">${rdButton('try24',last?'再玩 · Practice':'試答一題 · Try','solid')}
- ${rdButton('routeUse24','試主線 '+qLabel(item.index),'link')}
+ <div id="tryBox24">${rdButton('try24',last?'再玩 · Practice':'Try a question · 試答一題','solid')}
+ ${rdButton('routeUse24','Try a lesson · 試主線 '+qLabel(item.index),'link')}
  <small>試課唔會改起點，完成會照記進度。</small>
  ${rdButton('routeSave24','以後由呢度開始 · Set start')}
  ${rdButton('routeUndo24',S.placement?.start!=null?'用返匯入嘅起點 · Reset':'用返原來次序 · Reset','link')}</div></section>`);
@@ -4075,13 +4084,13 @@ function trial24(i=1){
   const isFirst=begin22(id);
   let hint=false;
   for(const b of $$('[data-way]'))b.disabled=true;
-  $('#tryBox24').innerHTML=`<h2>${item.q}</h2>${shuffle([0,1,2]).map(k=>`<button class="rb" data-pick24="${k}">${item.a[k]}</button>`).join('')}${rdButton('hint24','💡 廣東話提示','link')}${rdButton('unsure24','我唔肯定','link')}`;
+  $('#tryBox24').innerHTML=`<h2>${item.q}</h2>${shuffle([0,1,2]).map(k=>`<button class="rb" data-pick24="${k}">${item.a[k]}</button>`).join('')}${rdButton('hint24','💡 Hint · 廣東話提示','link')}${rdButton('unsure24','Not sure · 我唔肯定','link')}`;
   $('#hint24').onclick=()=>{hint=true;$('#hint24').textContent=item.hint};
   const answer=k=>{
    const result=k<0?'unsure':hint?'help':k===0?'right':'wrong';
    const saved=record24(id,result,0,null);
    $('#tryBox24').innerHTML=`<h2>${k===0?'讀到線索喇！':'一齊拆句'}</h2><p>${item.why}</p>
-    <small>${!saved?'未能儲存':!isFirst?'今次係練習':result24[result]}</small>${rdButton('again24','揀另一句','solid')}${rdButton('done24','完成 · Home','link')}`;
+    <small>${!saved?'未能儲存':!isFirst?'今次係練習':result24[result]}</small>${rdButton('again24','Next line · 揀另一句','solid')}${rdButton('done24','完成 · Home','link')}`;
    $('#again24').onclick=()=>trial24((i+1)%3);$('#done24').onclick=()=>setTab('home');
   };
   for(const b of $$('[data-pick24]'))b.onclick=()=>answer(+b.dataset.pick24);
