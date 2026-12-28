@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#95dfe5"><title>Sammy Town · 小小海灣</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#293f49;background:#b8e6df;font:600 16px/1.35 ui-rounded,"Arial Rounded MT Bold","Avenir Next","PingFang HK",system-ui,sans-serif}button{color:inherit;font:inherit;border:0;cursor:pointer;touch-action:manipulation;background:#fffaf0;border-radius:18px;box-shadow:0 3px #28474126;transition:transform .15s}button:active{transform:scale(.95)}button:focus-visible{outline:4px solid #724bb1;outline-offset:2px}button:disabled{opacity:.65}svg{display:block;width:100%;overflow:visible}main{max-width:530px;margin:auto;background:#fff3d8;box-shadow:0 0 55px #23556128;min-height:100svh}.map{position:relative;isolation:isolate}#art svg{overflow:hidden}.brand{position:absolute;left:5%;top:3%;font-size:clamp(25px,7.5vw,39px);line-height:1.05;letter-spacing:-1.2px;font-weight:950;color:#205263;text-shadow:0 2px #ffffffad}.brand small{font-size:.43em;letter-spacing:3px;display:block;margin:6px 0}.money{position:absolute;right:4%;top:3%;padding:8px 13px;display:flex;align-items:center;gap:6px;font-size:17px}.coin{display:inline-block;background:#ffcc4d;border:2px solid #e99932;border-radius:50%;color:#ab6119;box-shadow:inset 0 0 0 2px #ffe691;text-align:center;width:24px;height:24px;font-size:14px;line-height:20px}.pin{position:absolute;translate:-50% -50%;background:transparent;box-shadow:none;width:36%;height:19%;display:flex;justify-content:center;align-items:end;padding:0}.pin span{display:block;color:#fff9e9;border:2px solid #fff9e9;border-radius:24px;padding:5px 10px;background:#23564f;font-size:clamp(12px,3.4vw,17px);white-space:nowrap;box-shadow:0 3px #473c3438}.pin:hover span{background:#9a4b42}.party{width:36%;position:absolute;left:50%;top:53%;translate:-50% -50%;padding:0;background:none;box-shadow:none;transition:left .8s,top .8s;pointer-events:none}.party svg{filter:drop-shadow(0 3px 1px #433d2826)}#petbody{animation:bob 2s infinite ease-in-out;transform-origin:bottom}.cloud{animation:drift 12s infinite alternate ease-in-out}.moving svg{animation:bob .25s 3}.spark{position:absolute;background:none;box-shadow:none;font-size:clamp(23px,6vw,34px);translate:-50% -50%;width:44px;height:44px;padding:0;filter:drop-shadow(0 3px 0 #94683b50);}.spark span{display:inline-block;animation:bob 2.7s infinite;animation-delay:inherit}
+@keyframes bob{50%{transform:translateY(-4px)}}@keyframes drift{to{transform:translateX(18px)}}
+footer{position:relative;padding:0 4% max(14px,env(safe-area-inset-bottom));margin-top:-4%}.bubble{border-radius:22px;background:#fffaf0;box-shadow:0 4px #b9804930;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:15px;min-height:69px}.portrait{width:52px;flex:none}.zh{font-size:14px;display:block;color:#56665d;margin-top:3px;font-weight:600}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}nav button{padding:8px 0;font-size:13px;background:#ffffffb8}nav i{display:block;font-size:24px;font-style:normal}nav .zh{font-size:12px}.status{font-size:12px;text-align:center;color:#706447;padding-top:11px}dialog{width:min(95vw,480px);padding:0;border:0;color:inherit;border-radius:26px;max-height:92svh;background:#fff7e8;box-shadow:0 20px 100px #17343155;overscroll-behavior:contain}dialog::backdrop{background:#143b48a3}header{position:sticky;top:0;background:#fff7e8;z-index:1;display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:900;padding:14px 17px 9px}header button{width:44px;height:44px;background:#f6e3ce}.inside{padding:4px 16px 22px}.stage{display:grid;place-items:center;border-radius:21px;background:radial-gradient(ellipse at 50% 100%,#ffd991 0 25%,transparent 26%),linear-gradient(#b5e7df,#e8f3d8);margin:2px 0 12px}.stage svg{width:auto;height:clamp(116px,23svh,212px);max-width:90%}.row{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 13px}.row button,.grid button,.go{padding:10px 9px;min-height:44px;background:white;font-size:14px;flex:1 0 auto;border:2px solid transparent}button[aria-pressed=true]{border-color:#277567;background:#d4f3e3}h3{font-size:14px;margin:8px 0 4px}p{font-size:15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.grid b{display:block;font-size:28px}.go{background:#20655b;color:white;width:100%;font-size:16px}.go .zh{color:#e9ffe9}.post{padding:16px;border:6px solid white;text-align:center;background:#ffdfaa;border-radius:18px}.post svg{width:70%;margin:auto}.sw{border-radius:50%;display:inline-block;width:22px;height:22px;vertical-align:middle;border:2px solid #18252430}.inside .bubble{margin:10px 0}.card{background:white;padding:12px;border-radius:16px;margin:9px 0}.row button:hover,.grid button:hover{border-color:#65ae96}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(min-width:650px){main{max-width:clamp(390px,49vh,505px)}.pin span{font-size:15px}}
+</style>
+<main><div class="map" id="map"><div id="art"></div><div class="brand">Sammy Town<small>小 小 海 灣</small></div><button class="money" data-act="shop" aria-label="Town shop and coins"><span class="coin">★</span><b id="cash"></b></button><div id="pins"></div><div class="party" id="party"></div></div>
+<footer><div class="bubble"><div class="portrait" id="face"></div><div id="msg" aria-live="polite"></div></div>
+<nav id="dock"></nav><div class="status" id="status"></div></footer></main>
+<dialog id="panel" aria-labelledby="title"><header><div id="title"></div><button data-act="close" aria-label="Back to town">✕</button></header><div class="inside" id="inside"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''), group=(x,y,s,c)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+c+'</g>';
+const ellipse=(x,y,a,b,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/>`,dot=(x,y,r,c)=>ellipse(x,y,r,r,c),rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`,path=(d,c,st='none',w=1)=>`<path d="${d}" fill="${c}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,line=(d,c,w)=>path(d,'none',c,w);
+const svg=(w,h,c)=>`<svg aria-hidden="true" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${c}</svg>`;
+const cream='#fff4cd',ink='#423039',blush='#ed927e';
+function tree(x,y,s,t=0){
+let [a,b,c]=[['#327c5c','#60ad69','#a3cf6a'],['#43875b','#94bf59','#d4de77'],['#277169','#419971','#85c572']][t];
+return group(x,y,s,ellipse(0,0,22,7,'#50774546')+rect(-4,-30,8,30,3,'#a56542')+ellipse(0,-36,23,27,a)+ellipse(0,-41,22,24,b)+ellipse(-4,-50,15,13,c)+dot(-13,-39,5,c)+dot(5,-56,3,cream)+(t==1?dot(11,-37,4,'#f18a48')+dot(-7,-29,4,'#f18a48'):''))
+}
+function house(x,y,s,type){
+let [roof,light,shadow,wall]=[['#d75848','#f98051','#a44039','#fff1c4'],['#4674a7','#739ac8','#38577a','#ffdf96'],['#bb6587','#f492a4','#984e70','#fff2d4'],['#24857d','#5ba98e','#1e6365','#ffd486']][type];
+let win=(x)=>rect(x,1,20,24,4,'#ae6945')+rect(x+2,3,16,19,2,'#77bac2')+line('M'+(x+10)+' 3v18m-8-9h16',cream,2)+rect(x-2,23,24,4,2,shadow);
+return group(x,y,s,ellipse(0,38,63,12,'#416b4938')+rect(-48,-23,96,63,5,wall)+rect(-49,32,98,9,3,'#bd7c4e')+rect(-48,-18,96,13,1,'#b76e4638')+rect(24,-56,13,26,2,shadow)+rect(22,-58,17,6,2,roof)+path('M-58 -12L-40 -49H40L58 -12V-6H-58Z',shadow)+path('M-58 -14L-41 -51H41L58 -14Z',light)+times(3,i=>line('M'+(-45-5*i)+' '+(-42+i*11)+'h'+(90+10*i),roof,5))+rect(-59,-15,118,8,4,shadow)+win(-39)+win(19)+rect(-13,1,26,39,12,shadow)+rect(-10,4,20,36,9,'#a96a43')+rect(-7,8,14,11,4,'#98d6d0')+dot(6,27,2,cream)+rect(-17,38,34,5,2,cream)+
+(type===0?path('M-30 -12L0 -41L30 -12Z',wall)+line('M-30 -12L0 -41L30 -12',shadow,5)+dot(0,-22,7,roof)+dot(0,-22,4,cream):times(9,i=>rect(-54+i*12,-12,12,16,5,i%2?cream:light))+dot(0,-34,17,cream)+dot(0,-34,14,wall)+[ '',line('M0 -44V-34L8 -30',shadow,3),path('M-6 -43L-12 -38L-8 -33L-5 -35V-26H5V-35L8 -33L12 -38L6 -43Q0 -35 -6 -43',roof),path('M-10 -30Q-13 -44 0 -41Q13 -44 10 -30Z','#b97434')+line('M-5 -38l-1 3m6-3-1 3m6-3-1 3',cream,2)][type]));
+}
+function art(){
+let land='M-20 145Q60 108 144 134Q180 140 205 129Q280 104 358 140Q452 165 397 295Q385 329 419 400L444 580H-20Z';
+let route='M83 205Q102 263 189 269T318 199M197 266Q188 350 98 365Q59 370 72 421M196 291Q230 353 324 364L336 403M197 302Q225 360 184 426Q150 465 208 552';
+let cloud=(x,y,s)=>group(x,y,s,rect(-28,-7,60,12,6,'#fff9e6')+dot(-9,-11,10,'#fff9e6')+dot(7,-14,14,'#fff9e6'));
+return svg(400,550,`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8bd9e8"/><stop offset="1" stop-color="#fff2c0"/></linearGradient><linearGradient id="grass" x2=".2" y2="1"><stop stop-color="#cae583"/><stop offset="1" stop-color="#8ac977"/></linearGradient></defs>`+
+rect(0,0,400,550,0,'url(#sky)')+dot(277,65,29,'#fff0a8')+dot(277,65,23,'#ffcf62')+'<g class="cloud">'+cloud(33,94,.9)+cloud(222,81,.67)+cloud(332,87,1.1)+'</g>'+line('M135 81q5 -5 10 1q5 -7 11 -4M166 72q4 -4 7 0q4 -6 8 -4','#477f89',2)+path('M0 107Q50 72 92 110Q145 78 200 111Q248 87 315 103Q362 70 400 93V135H0Z','#72bdad')+rect(0,107,400,443,0,'#55c3cb')+times(32,i=>rect(i*53%396,110+i*17%425,11+i%4*7,3,2,'#b0ede2'))+path(land,'#f1d895','#e3ffff',7)+path(land,'url(#grass)','#fae5a5',12)+times(93,i=>group(i*71%392,145+i*43%360,1,line('M0 0l-2 -3m5 2l1 -4','#689f575e',2)))+line(route,'#eab879',41)+line(route,'#ffe0a1',36)+line(route,'#fff1be',3).replace('<path','<path stroke-dasharray="4 16"')+
+[[14,195,.93,0],[44,169,.9,2],[139,177,1,1],[165,179,.8,0],[236,174,.9,2],[357,173,.8,1],[394,194,1.2,0],[21,292,1.2,1],[378,299,1,2],[351,317,.75,0],[32,361,1.3,2],[390,405,1.2,1],[122,480,1,0],[277,466,1.2,2],[306,484,.88,1],[20,520,1.2,1]].map(t=>tree(...t)).join('')+
+house(83,168,1.02,0)+house(312,171,1,1)+house(83,368,1.04,2)+house(316,370,1,3)+times(35,i=>group([15,151,247,365,57,320,105][i%7]+i*23%39-13,[244,213,315,453,476][i%5]+i%8,1,dot(-3,0,3,cream)+dot(3,0,3,cream)+dot(0,-3,3,cream)+dot(0,2,2,'#efa339')))+ellipse(197,275,59,26,'#efbc7d')+ellipse(197,271,59,26,'#ffecb4')+ellipse(197,271,49,21,'#ffd796')+path('M-5 533Q71 485 148 518Q225 556 299 507Q367 478 410 504V570H-5Z','#fff3d8')+tree(366,504,1.22,0)+tree(49,508,.9,2))
+}
+const defaults={skin:1,hair:0,dye:0,coat:0,hat:0,kind:0,fur:1,collar:0,coins:12,photos:[],owned:[],food:[1,0,0],gems:[],visits:[],fed:0,room:0,plant:0};
+const goods=[['🎀','Rose bow','蝴蝶結',4],['👑','Crown','皇冠',7],['🌱','Leaf hat','小芽帽',5],['🧣','Scarf','頸巾',4],['🔔','Bell','鈴鐺',5],['🌸','Bloom','花花',6],['🍎','Apple','蘋果',1],['🥐','Croissant','牛角包',2],['🍓','Berry','草莓',2]];
+const key='sammyTown.local.1';let s=structuredClone(defaults),ok=true,tab='me',busy=false;
+try{const a=JSON.parse(localStorage.getItem(key));if(a){if(a.photos===undefined)a.photos=[];for(const [k,v] of Object.entries(s)){if(Array.isArray(v)){if(!Array.isArray(a[k])||!a[k].every(n=>Number.isInteger(n)&&n>=0&&n<1e6)||k==='food'&&a[k].length!==3)throw Error();}else if(!Number.isSafeInteger(a[k])||a[k]<0||a[k]>(['coins','fed'].includes(k)?1e7:({skin:3,hair:3,dye:3,coat:5,hat:3,kind:2,fur:4,collar:3,room:2,plant:3}[k])))throw Error();}s=Object.fromEntries(Object.keys(s).map(k=>[k,a[k]]))}}catch{ok=false}
+const skins=['#ffdfba','#eeb185','#bd7950','#80503a'],dyes=['#422e36','#955135','#efb847','#695187'],coats=['#f06d5d','#30877d','#9172c4','#eca627','#427eae','#e486ac'],furs=['#fff8e1','#f5b357','#ad8b72','#8acead','#b39be3'];
+const bow=group(0,0,1,path('M0 0Q-22 -21 -17 9Q-13 14 0 3Q20 16 18 6Q21 -20 0 0','#f54f6b','#aa3850',2)+dot(0,0,5,'#ffb03d'));
+function smile(y,wide=false){return ellipse(-13,y,3.3,4.4,ink)+ellipse(13,y,3.3,4.4,ink)+dot(-14,y-2,1,'white')+dot(12,y-2,1,'white')+ellipse(-21,y+6,5,2.6,blush)+ellipse(21,y+6,5,2.6,blush)+path(wide?'M-6 7Q0 19 6 7Z':'M-4 7Q0 12 4 7',wide?'#cf5960':'none',ink,2).replace('<path','<path transform="translate(0 '+y+')"')}
+function human(){
+const skin=skins[s.skin],hair=dyes[s.dye],coat=coats[s.coat];
+return group(52,0,1,ellipse(0,143,36,6,'#51493129')+ellipse(0,63,41,s.hair===1?50:37,hair)+(s.hair===2?dot(-33,41,18,hair)+dot(33,41,18,hair):s.hair===3?dot(0,23,19,hair):'')+
+[-1,1].map(k=>group(k*12,0,1,rect(-6,119,12,21,5,skin)+rect(-9,134,18,10,5,'#383a51')+rect(-8,135,15,4,2,cream))+group(k*24,0,1,ellipse(0,108,7,11,skin)+ellipse(0,100,9,12,coat))).join('')+path('M-15 83Q-24 90 -24 123Q0 129 24 123Q24 90 15 83Z',coat,'#492c4640',2)+path('M-13 87L0 101L13 87',cream)+dot(0,108,3,cream)+dot(0,117,3,cream)+dot(-34,69,7,skin)+dot(34,69,7,skin)+ellipse(0,64,35,29,skin)+path(['M-36 64Q-44 24 0 25Q41 23 36 65Q12 58 -4 42Q-14 57 -36 64','M-36 64Q-38 24 0 24Q42 25 36 64L28 50L26 56H-16L-19 49L-21 57H-33Z','M-36 65Q-39 22 0 24Q42 23 36 65Q22 41 4 52Q-17 60 -24 45Z','M-36 60Q-38 23 0 24Q39 23 36 62Q17 60 0 39Q-14 58 -36 60'],hair)+line('M-24 41q6 -7 14 -7','#ffffff38',4)+smile(65)+['',group(25,36,1,bow),group(0,30,1,path('M-20 2L-24 -18L-9 -10L0 -26L9 -10L24 -18L20 2Z','#ffcd47','#c17a20',2)+dot(0,-8,4,'#d75363')),group(0,28,1,line('M0 0v-13','#397755',4)+ellipse(10,-15,12,6,'#66b156')+ellipse(-7,-11,9,5,'#99d665'))][s.hat])
+}
+function pet(happy=false){
+const f=furs[s.fur];
+return group(46,0,1,ellipse(0,108,34,6,'#51493129')+'<g id="petbody">'+line('M20 91Q49 85 36 62',f,10)+ellipse(0,84,26,24,f)+ellipse(0,89,15,16,cream)+ellipse(-16,103,11,7,f)+ellipse(16,103,11,7,f)+[-1,1].map(k=>group(k*21,0,1,s.kind===0?path('M-12 44L0 16L14 50Z',f)+path('M-6 42L0 24L7 42Z','#ed938a'):s.kind===1?ellipse(0,25,11,24,f)+ellipse(0,25,5,18,'#f6a59b'):ellipse(k*7,52,13,24,'#805445'))).join('')+ellipse(0,56,33,26,f)+ellipse(0,66,16,12,cream)+smile(55,happy)+dot(0,59,3,ink)+['',rect(-24,77,48,9,4,'#f06159')+rect(12,80,9,17,3,'#bb4441'),line('M-21 77Q0 85 21 77','#398a7b',5)+dot(0,85,8,'#e5a52d')+dot(0,84,6,'#ffdc55')+dot(0,87,2,ink),group(20,37,.85,times(6,i=>dot(9*Math.cos(i*1.047),9*Math.sin(i*1.047),6,'#ec668e'))+dot(0,0,6,'#ffce52'))][s.collar]+'</g>')
+}
+const pair=(mood=false)=>svg(182,152,human()+group(104,56,.8,pet(mood)));
+const zh=t=>'<span class="zh" lang="zh-Hant">'+t+'</span>',btn=(act,label,cl='',on=null)=>`<button data-act="${act}" class="${cl}" ${on===null?'':'aria-pressed="'+on+'"'}>${label}</button>`,say=(en,cn)=>{$('msg').innerHTML=en+zh(cn)};
+const places=[['home','Home 家',21,33],['train','Station 車站',78,33],['shop','Shop 小店',21,70],['food','Bakery 麵包店',79,70]];
+$('art').innerHTML=art();$('pins').innerHTML=places.map(([a,l,x,y])=>`<button class="pin" style="left:${x}%;top:${y}%" data-act="go:${a}"><span>${l}</span></button>`).join('')+'<div id="stars"></div>';
+$('dock').innerHTML=[['me','🧢','Style','換裝'],['pet','🐾','Pet','拍檔'],['feed','🍎','Feed','餵食'],['album','💌','Album','相簿']].map(([a,i,e,c])=>btn(a,'<i>'+i+'</i>'+e+zh(c))).join('');
+function draw(save=true){
+ if(save&&ok)try{localStorage.setItem(key,JSON.stringify(s))}catch{ok=false}
+ $('cash').textContent=s.coins;$('party').innerHTML=pair();$('face').innerHTML=svg(92,114,pet());
+ $('status').textContent=ok?'Saved on this browser · 本機小鎮':'Play for now · This browser can’t save';
+ $('stars').innerHTML=[[49,31],[12,51],[87,51],[49,71],[59,87]].map(([x,y],i)=>s.gems.includes(i)?'':`<button class="spark" aria-label="Collect a star" style="left:${x}%;top:${y}%;animation-delay:-${i*.53}s" data-act="gem:${i}"><span>⭐</span></button>`).join('');
+}
+function panel(t,body){$('title').textContent=t;$('inside').innerHTML=body;if(!$('panel').open)$('panel').showModal();$('panel').scrollTop=0}
+const stage=c=>'<div class="stage">'+c+'</div>',hint=(e,c)=>'<div class="card">'+e+zh(c)+'</div>';
+function style(who){
+ tab=who;let me=who==='me';
+ const opt=(k,t,arr,colors=false)=>'<h3>'+t+'</h3><div class="row">'+arr.map((v,i)=>btn('set:'+k+':'+i,colors?'<span role="img" aria-label="'+t+' '+(i+1)+'" class="sw" style="background:'+v+'"></span>':v,'',s[k]===i)).join('')+'</div>';
+ const gear=me?'hat':'collar',shift=me?0:3;
+ panel(me?'My look · 換裝':'My buddy · 拍檔',stage(me?svg(104,152,human()):svg(92,114,pet()))+
+ (me?opt('skin','Skin · 膚色',skins,true)+opt('hair','Hair · 髮型',['Short','Long','Twins','Bun'])+opt('dye','Hair colour',dyes,true)+opt('coat','Top · 上衣',coats,true):opt('kind','Buddy · 動物',['Cat 貓','Bunny 兔','Pup 狗'])+opt('fur','Colour · 毛色',furs,true))+
+ '<h3>Accessories · 飾物</h3><div class="row">'+btn('set:'+gear+':0','None','',s[gear]===0)+goods.slice(shift,shift+3).map(([i,e,c,p],j)=>btn(s.owned.includes(j+shift)?'set:'+gear+':'+(j+1):'shop',i+(s.owned.includes(j+shift)?'':' Shop'),' ',s[gear]===j+1)).join('')+'</div>'+btn('close','Done · 去玩','go'))
+}
+function shop(food=false,note=''){
+ panel((food?'Bakery 麵包店':'Shop 小店')+' · ★ '+s.coins,(note?hint(note,''):hint(food?'Pick a treat for your buddy.':'Buy it once. Wear it whenever you like.',food?'拍檔喜歡吃甚麼？':'上面三款給你，下面三款給拍檔。'))+'<div class="grid">'+goods.map(([ic,en,cn,cost],i)=>food!==(i>=6)?'':btn('buy:'+i,'<b>'+ic+'</b>'+en+zh(cn)+' '+(s.owned.includes(i)?'Wear · 穿戴':'★ '+cost)+(i>=6?' · Bag '+s.food[i-6]:'') )).join('')+'</div>'+btn(food?'feed':'me',food?'Feed my buddy · 餵食':'Dress up · 換裝','go')+'<p>★ Town coins only. Find stars or visit the station. '+zh('遊戲金幣，不用 XP。')+'</p>')
+}
+function feed(i=-1){panel('Snack time · 點心',stage(svg(92,114,pet(i>=0)))+hint(i>=0?'♥ Yum! '+goods[6+i][0]+' Thank you!':'Pick a snack to share.',i>=0?'好好吃！謝謝你。':'一起吃點心吧！')+'<div class="row">'+s.food.map((n,j)=>btn('eat:'+j,goods[6+j][0]+' × '+n+zh(goods[6+j][2]))).join('')+'</div>'+btn('food','Visit the bakery · 買點心','go'))}
+const destinations=[['Beach','海邊','🐚','海浪把貝殼送到岸上。','A wave brings you a shell.'],['Orchard','果園','🍎','樹上有一個紅蘋果。','You spot a shiny red apple.'],['Moon Hill','月亮山','🌙','我們一起看月亮。','You watch the moon together.']];
+function scene(i){
+ const night=i===2;
+ return svg(300,175,rect(0,0,300,175,14,['#92e1f1','#c3eee0','#39466c'][i])+dot(235,37,22,night?'#fff5b0':'#ffce58')+(night?dot(243,32,19,'#39466c')+times(20,j=>dot(12+j*71%278,10+j*37%91,1.6,'#ffefba')):'')+path('M0 106Q60 60 148 104Q229 49 300 96V170H0Z',['#5cbac8','#86c776','#4a7d84'][i])+path('M0 120Q83 94 162 127Q244 149 300 105V175H0Z',['#ffdf9e','#cfe57e','#508f82'][i])+(i===1?tree(54,131,1.55,1)+tree(252,140,1.2,1)+dot(36,80,7,'#ec6146')+dot(64,94,7,'#ec6146'):i===0?line('M30 95h43m-22 6h43m107 0h30m-56 9h54','#f1ffef',3):tree(36,128,1.2,2)+tree(246,149,1.1,2))+group(84,48,.76,human()+group(104,56,.8,pet(true)))+'<text x="215" y="158" font-size="25">'+destinations[i][2]+'</text>')
+}
+let train=0;
+function station(){
+ const next=(train+1)%3,a=destinations[train],b=destinations[next];
+ panel('Station · 車站',stage(svg(300,133,rect(0,0,300,133,10,'#a9e1db')+rect(0,105,300,28,1,'#f9d4a2')+rect(0,102,300,6,0,'#70524b')+rect(40,24,219,72,18,['#d65444','#489577','#59549a'][train])+rect(40,69,219,9,1,cream)+times(5,j=>rect(51+j*41,35,33,26,6,'#c8eeee'))+times(4,j=>dot(72+j*51,94,10,ink)+dot(72+j*51,94,5,'#b7bdc0'))+group(51,9,.36,human())+group(96,20,.36,pet())))+
+ '<div class="card" style="font-size:21px" lang="zh-Hant">這班車去'+a[1]+'。<br>下一班去'+b[1]+'。</div><details class="card"><summary>English · 幫我讀</summary>This train goes to '+a[0]+'. The next one goes to '+b[0]+'.</details><div class="grid">'+btn('ride','Hop on'+zh('上車'))+btn('wait','Wait for the next one'+zh('等下一班'))+'</div>'+btn('town','Stay in town · 留在小鎮','go'))
+}
+const looks=['skin','hair','dye','coat','hat','kind','fur','collar'];
+function postcard(i){
+ const old=s;
+ try{
+ const a=s.photos.slice(i*8,i*8+8);
+ if(a.length===8&&a.every((n,j)=>n<=[3,3,3,5,3,2,4,3][j]))s={...s,...Object.fromEntries(looks.map((k,j)=>[k,a[j]]))};
+ return scene(i)
+ }finally{s=old}
+}
+function visit(i,earn=false){
+ let d=destinations[i];if(earn){if(!s.visits.includes(i))s.visits.push(i);while(s.photos.length<24)s.photos.push(100);s.photos.splice(8*i,8,...looks.map(k=>s[k]));s.coins+=3;draw()}
+ panel(d[0]+' · '+d[1],'<div class="post">'+postcard(i)+'<p>'+d[3]+zh(d[4])+'</p>Sammy Town '+d[2]+'</div>'+ (earn?hint('★ +3 · Latest postcard saved!','收到明信片！'):'')+'<div class="row">'+btn('train','Train · 搭車')+btn('album','Album · 相簿')+'</div>'+btn('town','Go home · 回小鎮','go'))
+}
+function album(){panel('My postcards · 相簿','<small>Latest trip to each place · 每站最近一次</small><div class="card">'+pair()+'<center>Sammy Town · '+s.visits.length+' / 3</center></div><div class="grid">'+destinations.map(([e,c,ic],i)=>btn(s.visits.includes(i)?'view:'+i:'train',s.visits.includes(i)?postcard(i)+e+zh(c):'<b>✉️</b>'+e+zh('去車站探險'))).join('')+'</div>'+btn('train','Go exploring · 出發','go'))}
+function home(){
+ panel('My home · 我的家',stage(svg(300,185,rect(0,0,300,185,12,['#ffdfcb','#bdd7f2','#dfc8ef'][s.room])+rect(0,125,300,60,1,'#d29a69')+times(4,j=>line('M0 '+(130+j*15)+'h300','#99614a44',2))+rect(22,19,71,75,7,cream)+rect(28,25,59,63,2,'#a6e3ed')+dot(69,43,12,'#ffdb79')+line('M57 27v60M28 58h58',cream,5)+ellipse(145,151,95,22,'#f8e6a6')+group(81,31,.85,human()+group(104,56,.8,pet(true)))+rect(237,119,38,29,6,'#b05639')+rect(234,116,44,8,3,'#ee8852')+(s.plant?line('M256 116v-'+(s.plant*18),'#49844e',5)+ellipse(247,111-s.plant*11,12,5,'#63a350')+ellipse(263,116-s.plant*13,10,6,'#74af5c')+(s.plant===3?times(6,i=>dot(256+12*Math.sin(i*1.047),60+12*Math.cos(i*1.047),9,'#ed7090'))+dot(256,60,8,'#ffda49'):''):'') ))+
+ hint(['Let’s plant a seed.','A little sprout!','Look at those leaves!','Your flower is in bloom!'][s.plant],['種一粒種子吧。','發芽了！','長出新葉了！','花開了！'][s.plant])+
+ '<div class="grid">'+btn('water',['🌱 Plant','💧 Water','💧 Water','🌸 Pick · +2 ★'][s.plant]+zh(['播種','澆水','澆水','摘花'][s.plant]))+btn('wall','🎨 Wallpaper'+zh('換牆紙'))+'</div>'+btn('me','Dress up · 換裝','go'))
+}
+function close(){if($('panel').open)$('panel').close()}
+function act(a,v,x){
+ if(busy)return;
+ let i=Number(v);
+ if(a==='go'){
+ const loc=places.find(p=>p[0]===v),el=$('party');busy=true;el.style.left=loc[2]+'%';el.style.top=(loc[3]+3)+'%';el.classList.add('moving');
+ setTimeout(()=>{busy=false;el.classList.remove('moving');act(v)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:750);return
+ }
+ if(a==='gem'){if(!s.gems.includes(i)){s.gems.push(i);s.coins+=2;draw();say('★ +2 · A little treasure!','找到星星了！')}return}
+ if(a==='town'||a==='close'){close();$('party').style.left='50%';$('party').style.top='53%';say('Where shall we go next?','下一站去哪裏？');return}
+ if(a==='me'||a==='pet')return style(a);
+ if(a==='set'){let top=$('panel').scrollTop;s[v]=Number(x);draw();style(tab);$('panel').scrollTop=top;return}
+ if(a==='shop'||a==='food')return shop(a==='food');
+ if(a==='buy'){
+ const [ic,en,cn,cost]=goods[i],food=i>=6;
+ if(!s.owned.includes(i)){
+ if(s.coins<cost)return shop(food,'Find stars, grow flowers or ride the train for more coins.');
+ s.coins-=cost;if(food)s.food[i-6]++;else s.owned.push(i)
+ }
+ if(!food)s[i<3?'hat':'collar']=i%3+1;draw();
+ return shop(food,ic+' '+en+(food?' is in your bag!':' is on!')+' '+cn)
+ }
+ if(a==='feed')return feed();
+ if(a==='eat'){if(!s.food[i])return shop(true,'Your bag is empty for that snack. Pick a treat!');s.food[i]--;s.fed++;draw();return feed(i)}
+ if(a==='home')return home();
+ if(a==='wall'){s.room=(s.room+1)%3;draw();return home()}
+ if(a==='water'){s.plant=(s.plant+1)%4;if(!s.plant)s.coins+=2;draw();return home()}
+ if(a==='album')return album();
+ if(a==='train')return station();
+ if(a==='view')return visit(i);
+ if(a==='ride'||a==='wait'){const dest=(train+(a==='wait'?1:0))%3;train=(dest+1)%3;return visit(dest,true)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b)act(...b.dataset.act.split(':'))});
+$('panel').addEventListener('close',()=>{$('party').style.left='50%';$('party').style.top='53%'});
+draw();say('Tap a house, or dress us up!','一起去小鎮玩吧！');
+</script></html>
